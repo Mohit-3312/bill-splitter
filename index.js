@@ -1,5 +1,8 @@
 import app from "./app.js";
+import connectDB from "./config/dbConnect.js";
 
-app.listen(process.env.PORT, (req, res) => {
-  console.log(`server is running on http://localhost:${process.env.PORT}`);
+connectDB().then(() => {
+  app.listen(process.env.PORT, (req, res) => {
+    console.log(`server is running on http://localhost:${process.env.PORT}`);
+  });
 });
