@@ -14,7 +14,7 @@ const userSchema = new mongoose.Schema(
       trim: true,
       lowercase: true,
     },
-    password: {
+    hashedPassword: {
       type: String,
       required: true,
     },
