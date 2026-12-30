@@ -44,7 +44,10 @@ export const login = async (req, res) => {
     );
     res.cookie("token", token, cookieOption);
 
-    return res.status(200).json({ message: "login successfully" });
+    return res.status(200).json({
+      message: "login successfully",
+      user: { id: foundedUser._id, name: foundedUser.name },
+    });
   } catch (error) {
     console.log("server error:", error);
     return res.status(500).json({ message: "server error" });
@@ -92,7 +95,10 @@ export const register = async (req, res) => {
 
     res.cookie("token", token, cookieOption);
 
-    return res.status(201).json({ message: "you registred successfully" });
+    return res.status(201).json({
+      message: "you registred successfully",
+      user: { id: createdUser._id, name: createdUser.name },
+    });
   } catch (error) {
     console.log("server error:", error);
     if (error.code === 11000) {
