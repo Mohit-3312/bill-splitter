@@ -1,6 +1,4 @@
 import mongoose from "mongoose";
-import Group from "./group.model.js";
-import User from "./user.model.js";
 
 const expenseSchema = new mongoose.Schema(
   {
@@ -15,12 +13,12 @@ const expenseSchema = new mongoose.Schema(
       ref: "User",
     },
     description: {
-      type: true,
+      type: String,
       required: true,
       trim: true,
     },
-    amound: {
-      type: true,
+    amount: {
+      type: Number,
       required: true,
       min: 0,
     },
@@ -32,7 +30,7 @@ const expenseSchema = new mongoose.Schema(
     splits: [
       {
         userId: {
-          type: mongoose.Schema.Type.ObjeectId,
+          type: mongoose.Schema.Types.ObjectId,
           ref: "User",
           required: true,
         },
@@ -41,8 +39,9 @@ const expenseSchema = new mongoose.Schema(
       },
     ],
     isSettlement: {
-      type: Bollean,
-      reuiqred: true,
+      type: Boolean,
+      required: true,
+      default: false,
     },
     editLogs: [
       {

@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
-import User from "./user.model.js";
 
-const groupModel = new mongoose.Schema(
+const groupSchema = new mongoose.Schema(
   {
     groupName: {
       type: String,
@@ -21,13 +20,13 @@ const groupModel = new mongoose.Schema(
     ],
     splitMode: {
       type: String,
-      enum: ["ITEMIZED", [GROUP_RATIO]],
+      enum: ["ITEMIZED", "GROUP_RATIOS"],
       default: "ITEMIZED",
     },
     groupRatios: [
       {
         userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
-        percantage: { type: Number, min: 0, max: 100 },
+        percentage: { type: Number, min: 0, max: 100 },
       },
     ],
     status: {
@@ -35,8 +34,14 @@ const groupModel = new mongoose.Schema(
       enum: ["ACTIVE", "COMPLETED"],
       default: "ACTIVE",
     },
+    pendingMembers: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
   { timestamps: true },
 );
 
-export default mongoose.model("Group", groupModel);
+export default mongoose.model("Group", groupSchema);

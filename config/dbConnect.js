@@ -6,6 +6,7 @@ const connectDB = async () => {
     console.log("connection success:", conn.connection.host);
   } catch (error) {
     console.log("databse error:", error);
+    throw error;
   }
 };
 export default connectDB;
