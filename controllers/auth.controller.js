@@ -36,6 +36,7 @@ export const login = async (req, res) => {
       {
         id: foundedUser._id,
         name: foundedUser.name,
+        email: foundedUser.email,
       },
       process.env.JWT_SECRET,
       {
@@ -46,7 +47,11 @@ export const login = async (req, res) => {
 
     return res.status(200).json({
       message: "login successfully",
-      user: { id: foundedUser._id, name: foundedUser.name },
+      user: {
+        id: foundedUser._id,
+        name: foundedUser.name,
+        email: foundedUser.email,
+      },
     });
   } catch (error) {
     console.log("server error:", error);
@@ -88,6 +93,7 @@ export const register = async (req, res) => {
       {
         id: createdUser._id,
         name: createdUser.name,
+        email: createdUser.email,
       },
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
@@ -97,7 +103,11 @@ export const register = async (req, res) => {
 
     return res.status(201).json({
       message: "you registred successfully",
-      user: { id: createdUser._id, name: createdUser.name },
+      user: {
+        id: createdUser._id,
+        name: createdUser.name,
+        email: createdUser.email,
+      },
     });
   } catch (error) {
     console.log("server error:", error);

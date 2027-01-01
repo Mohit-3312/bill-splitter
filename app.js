@@ -1,8 +1,9 @@
 import "dotenv/config";
 import express from "express";
-import routes from "./routes/authRoutes.js";
+import authRoutes from "./routes/authRoutes.js";
 import cors from "cors";
 import cookieParser from "cookie-parser";
+import groupRoutes from "./routes/groupRoutes.js";
 
 const app = express();
 
@@ -14,6 +15,7 @@ app.get("/", (req, res) => {
   res.send("this is server page");
 });
 
-app.use("/api/auth", routes);
+app.use("/api/auth", authRoutes);
+app.use("/api/group", groupRoutes);
 
 export default app;
