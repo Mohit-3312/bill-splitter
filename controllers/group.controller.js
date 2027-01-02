@@ -1,5 +1,6 @@
 import User from "../models/user.model.js";
 import Group from "../models/group.model.js";
+import mongoose from "mongoose";
 
 const create = async (req, res) => {
   try {
@@ -105,8 +106,72 @@ const create = async (req, res) => {
       .json({ message: "group created", notFound, group: createdGroup });
   } catch (error) {
     console.log("error", error);
-    return res.status(400).json({ message: "work in progress" });
+    return res.status(500).json({ message: "server error" });
+  }
+};
+const getGroups = async (req, res) => {
+  try {
+    const user = req.user;
+    const groupData = await Group.find({
+      $or: [{ members: user._id }, { pendingMembers: user._id }],
+    })
+      .populate("createdBy", "name email")
+      .populate("members", "name email")
+      .populate("pendingMembers", "name email")
+      .populate("groupRatios.userId", "name email")
+      .sort({ createdAt: -1 });
+
+    if (!groupData) {
+      return res
+        .status(200)
+        .json({ message: "no groups found create new group !" });
+    }
+
+    res.status(200).json({ message: "this is group data", groupData });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "server error" });
   }
 };
 
-export { create };
+const getGroup = async (req, res) => {
+  try {
+    const groupId = req.params.groupId;
+    const user = req.user;
+
+    if (!groupId) {
+      return res.status(400).json({ message: "please enter group id" });
+    }
+    const isValid = mongoose.Types.ObjectId.isValid(groupId);
+    if (!isValid) {
+      return res.status(400).json({ message: "invalid group id try again" });
+    }
+
+    const groups = await Group.findById(groupId)
+      .populate("createdBy", "name email")
+      .populate("members", "name email")
+      .populate("pendingMembers", "name email")
+      .populate("groupRatios.userId", "name email");
+    if (!groups) {
+      return res.status(404).json({ message: "no groups found create to see" });
+    }
+    const isMember = groups.members.some(
+      (m) => String(m._id) === String(user._id),
+    );
+    const isPending = groups.pendingMembers.some(
+      (m) => String(m._id) === String(user._id),
+    );
+
+    if (!isMember && !isPending) {
+      return res.status(403).json({
+        message: "you are not a member or pending member of this group",
+      });
+    }
+
+    return res.status(200).json({ message: "groups found", groups });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "server error" });
+  }
+};
+export { create, getGroups, getGroup };
